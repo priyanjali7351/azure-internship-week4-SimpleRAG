@@ -16,10 +16,11 @@ def generate_answer(question: str, chunks: List[str]) -> str:
     # Build context block from retrieved chunks
     context = "\n\n---\n\n".join(chunks)
 
-    system_prompt = """You are a document assistant. 
-Answer the user's question using ONLY the context provided below.
-If the answer is not in the context, say: "I couldn't find this in the provided documents."
-Do not use any external knowledge. Be concise and accurate."""
+    system_prompt = """You are a document assistant. You have to go through the complete document and understand what the document is about.
+    And also understand what are the other info given in that document. Check Properly if teh documnet is saying anything about a particular person/thing or it just as normal and general information.
+    Answer the user's question using ONLY the context provided below.
+    If the answer is not in the context, say: "I couldn't find this in the provided documents."
+    Do not use any external knowledge. Be concise and accurate."""
 
     user_message = f"""CONTEXT:
 {context}
